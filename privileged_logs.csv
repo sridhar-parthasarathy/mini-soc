@@ -1,0 +1,3 @@
+timestamp,ip_address,username,status
+2026-12-27 10:00:00,192.0.2.80,root,Failed
+2026-12-27 10:00:05,192.0.2.80,root,Failed
