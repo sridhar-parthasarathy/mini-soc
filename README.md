@@ -1,102 +1,47 @@
-**Mini SOC — Authentication Threat Detection**
+# Mini SOC – Authentication Threat Detection
 
-**Overview**
+A small cybersecurity project I built to explore how a Security Operations Centre (SOC) detects suspicious authentication activity.
 
-A SOC-inspired cybersecurity monitoring application built using Python, Pandas and Streamlit. The application analyses authentication logs to identify potentially malicious login activity through rule-based detection and configurable time windows.
+The application uses Python, Pandas and Streamlit to analyse login logs and flag potential threats based on failed login attempts, IP addresses, usernames and timestamps.
 
 **Features**
 
-- CSV-based authentication log ingestion and input validation
-- Interactive security monitoring dashboard
-- Configurable detection thresholds and time windows
-- Five authentication threat detection rules
-- Severity-based security alerts
-- Downloadable incident reports
-- Authentication activity visualisations
+- Upload and analyse authentication logs
+- Adjust detection thresholds and time windows
+- View security alerts and authentication statistics
+- Download incident reports as CSV files
+- Detect and reject invalid log files
 
-**Detection Rules**
+**Threat Detection**
 
-| Detection Rule | Detection Criteria | Severity |
-|---|---|---|
-| Potential Brute Force | Repeated failures from one IP targeting one account | High |
-| Potential Password Spraying | One IP targeting multiple distinct accounts | Medium |
-| Suspicious Successful Login | Successful authentication following repeated failures | High |
-| Potential Distributed Brute Force | Multiple distinct IPs targeting one account | High |
-| Privileged Account Attack | Three failed attempts from one IP targeting admin or root | Medium |
+| Threat | Severity |
+|---|---|
+| Brute force | High |
+| Password spraying | Medium |
+| Suspicious successful login | High |
+| Distributed brute force | High |
+| Privileged account attacks | Medium |
 
-**Technology Stack**
-
-- Python — application and detection logic
-- Pandas — log processing, filtering and aggregation
-- Streamlit — interactive dashboard and visualisation
-- CSV — authentication datasets and report exports
-
-**Installation**
-
-Create a virtual environment and install the required dependencies:
-
-```bash
-python -m venv .venv
-```
-
-Activate the environment, then run:
+**Running the Project**
 
 ```bash
 pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-**Project Structure**
+Sample authentication logs are included in the repository, along with additional CSV files used for testing.
 
-```text
-mini-soc/
-├── app.py
-├── detection.py
-├── sample_logs.csv
-├── false_positive.csv
-├── invalid_logs.csv
-├── privileged_logs.csv
-├── requirements.txt
-├── README.md
-├── .gitignore
-└── .streamlit/
-    └── config.toml
-```
+**What I Learned**
 
-**Testing and Validation**
+Through this project, I explored how authentication logs can be used to detect suspicious behaviour, how detection thresholds affect alerts and why false positives occur.
 
-The application was manually tested using synthetic authentication datasets, including:
-
-- Simulated brute-force activity
-- Normal authentication behaviour
-- Detection threshold and time window changes
-- Invalid CSV input
-- Incident report generation
-- False positive scenarios
-- Privileged account detection and boundary value testing
-
-**Limitations**
-
-- Relies on manually supplied authentication logs rather than live ingestion.
-- Rule-based detection may generate false positives or miss slower attacks.
-- Does not incorporate IP reputation, device identity or geolocation.
-- Does not perform automated incident response.
-- Privileged accounts are identified using predefined usernames.
+I used AI to assist with development and debugging while manually testing the detection rules and extending the privileged account detection functionality.
 
 **Future Improvements**
 
-- Real-time log ingestion
-- Automated unit testing
-- IP reputation and contextual enrichment
-- Configurable privileged account monitoring
+- Live log monitoring
+- Automated testing
+- IP reputation checks
 - Incident response recommendations
 
-**Learning Outcomes**
-
-This project developed my understanding of authentication security, rule-based threat detection, temporal event correlation, security testing and modular software architecture.
-
-AI assistance was used during development and debugging. I manually tested the application, adapted the privileged account detection rule with guidance and reviewed the underlying detection logic.
-
-**Disclaimer**
-
-This is an educational cybersecurity project using synthetic authentication data. It is not intended to replace a production SIEM or enterprise SOC platform.
+This project uses synthetic data and was built for learning purposes.
